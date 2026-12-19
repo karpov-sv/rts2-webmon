@@ -239,9 +239,13 @@ class FramClient extends React.Component {
                                            Right close switch is off
                                          </span>);
 
-                        if (vars['12V'] == 0 || vars['12VDC'] == 0)
+                        if (vars['12V'] == 0 || vars['12V_power'] == 0 || vars['12VDC'] == 0)
                             dev_sub.push(<span className="badge text-bg-danger" key="12v_off">
                                            12V is off
+                                         </span>);
+                        if (vars['pi_power'] == 0)
+                            dev_sub.push(<span className="badge text-bg-danger" key="pi_off">
+                                           Pi is off
                                          </span>);
                         if ((vars['48V'] == 0 || vars['48VDC'] == 0) && (client.name == 'cta-s0' || client.name == 'cta-s1'))
                             dev_sub.push(<span className="badge text-bg-danger" key="48v_off">
@@ -371,8 +375,8 @@ class FramClient extends React.Component {
                     if (type == 9) {
                         if (vars['last_packet'] && vars['last_packet'] < now() - 1800)
                             dev_sub.push(<span className="badge text-bg-warning">Last packet at <UnixTime time={vars['last_packet']}/></span>);
-                        if (!vars['last_packet'])
-                            dev_sub.push(<span className="badge text-bg-warning">No GCN connection yet</span>);
+                        // if (!vars['last_packet'])
+                        //     dev_sub.push(<span className="badge text-bg-warning">No GCN connection yet</span>);
                         if (vars['last_target_time'] && vars['last_target_time'] > now() - 0.5*3600)
                             dev_sub.push(<span className="text-warning-emphasis">Last target: {vars['last_target']} / <a href={this.props.root + client.name + '/targets/'+ vars['last_target_id']} target="_blank">{vars['last_target_id']}</a> at <UnixTime time={vars['last_target_time']}/></span>);
                         else if (vars['last_target_time'] && vars['last_target_time'] > now() - 6*3600)
